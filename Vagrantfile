@@ -11,6 +11,10 @@ Vagrant.configure("2") do |config|
     negocio.vm.network "private_network", ip: "192.168.57.7"
   end
 
-  config.vm.define "ansible" do |ansible|
+    config.vm.define "ansible" do |ansible|
+    ansible.vm.hostname = "ansible.equipo.test"
+    ansible.vm.network "private_network", ip: "192.168.57.6"
+    ansible.vm.provision "shell", path: "script/ansible.sh"
   end
+  
 end
