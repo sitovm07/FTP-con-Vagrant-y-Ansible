@@ -105,6 +105,23 @@
         mode: "0644"
       notify: Reiniciar vsftpd
 
+    - name: Crear directorio de configuración por usuario
+      ansible.builtin.file:
+        path: /etc/vsftpd/user_conf
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Establecer /var/www/html como raíz FTP de ana
+      ansible.builtin.copy:
+        src: files/ana
+        dest: /etc/vsftpd/user_conf/ana
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reiniciar vsftpd
+
     - name: Copiar configuración de vsftpd
       ansible.builtin.copy:
         src: files/vsftpd.conf
